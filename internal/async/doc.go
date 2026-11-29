@@ -2,6 +2,9 @@
 // designed for caching unlimited number of a concrete type. For better
 // performance, a given type should be less or euqal than 16 bytes.
 //
+// Race-enabled builds use the thread-safe implementations even with migrated_fynedo,
+// as tests may drive graphics code from goroutines other than the render loop.
+//
 // The difference of an unbounded channel or queue is that unbounde channels
 // can utilize select and channel semantics, whereas queue cannot. A user of
 // this package should balance this tradeoff. For instance, an unbounded
